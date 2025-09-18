@@ -35,7 +35,7 @@ const ultrasoundSegmentationFlow = ai.defineFlow(
         },
       ],
       config: {
-        responseModalities: ['IMAGE'],
+        responseModalities: ['IMAGE', 'TEXT'],
       },
     });
 
