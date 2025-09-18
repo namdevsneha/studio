@@ -1,6 +1,7 @@
 "use server";
 
-import { ultrasoundSegmentation, UltrasoundSegmentationOutput } from "@/ai/flows/ultrasound-segmentation";
+import { ultrasoundSegmentation } from "@/ai/flows/ultrasound-segmentation";
+import type { UltrasoundSegmentationOutput } from "@/ai/flows/ultrasound-segmentation.types";
 
 export async function getUltrasoundMask(photoDataUri: string): Promise<UltrasoundSegmentationOutput> {
   try {
