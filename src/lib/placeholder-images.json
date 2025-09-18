@@ -1,3 +1,41 @@
+
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-1",
+      "description": "A diverse group of women smiling and supporting each other.",
+      "imageUrl": "https://picsum.photos/seed/hha1/800/800",
+      "imageHint": "diverse women"
+    },
+    {
+      "id": "ultrasound-original",
+      "description": "Placeholder for an original ultrasound image.",
+      "imageUrl": "https://picsum.photos/seed/hha2/800/600",
+      "imageHint": "ultrasound scan"
+    },
+    {
+      "id": "ultrasound-mask",
+      "description": "Placeholder for a predicted segmentation mask of an ultrasound.",
+      "imageUrl": "https://picsum.photos/seed/hha3/800/600",
+      "imageHint": "medical diagram"
+    },
+    {
+      "id": "awareness-1",
+      "description": "A flat illustration showing a self-examination guide for breast cancer.",
+      "imageUrl": "https://picsum.photos/seed/hha4/600/400",
+      "imageHint": "health infographic"
+    },
+    {
+      "id": "awareness-2",
+      "description": "A graphic depicting various early symptoms of breast cancer.",
+      "imageUrl": "https://picsum.photos/seed/hha5/600/400",
+      "imageHint": "medical symptoms"
+    },
+     {
+      "id": "awareness-3",
+      "description": "An illustration showing a doctor consulting with a patient.",
+      "imageUrl": "https://picsum.photos/seed/hha6/600/400",
+      "imageHint": "doctor patient"
+    }
+  ]
 }
