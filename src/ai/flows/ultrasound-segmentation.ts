@@ -1,7 +1,8 @@
 
 'use server';
 /**
- * @fileOverview An AI agent that provides a segmentation mask for a breast ultrasound image.
+ * @fileOverview An AI agent that provides a segmentation mask for a breast ultrasound image
+ * by calling a custom-trained model served via a Python Flask API.
  *
  * - ultrasoundSegmentation - A function that accepts an ultrasound image and returns a segmentation mask.
  */
@@ -27,24 +28,36 @@ const ultrasoundSegmentationFlow = ai.defineFlow(
     inputSchema: UltrasoundSegmentationInputSchema,
     outputSchema: UltrasoundSegmentationOutputSchema,
   },
-  async input => {
-    const {media} = await ai.generate({
-      model: 'googleai/gemini-2.5-flash-image-preview',
-      prompt: [
-        {
-          text: 'You are a helpful AI assistant that can segment medical images. Given the following ultrasound image, please return a segmentation mask highlighting any potential tumors.',
+  async (input) => {
+    // URL for your deployed Flask API.
+    // Replace this with your actual endpoint URL. You can store this in an environment variable.
+    const flaskApiEndpoint = process.env.FLASK_API_ENDPOINT || 'http://localhost:5000/predict';
+
+    try {
+      const response = await fetch(flaskApiEndpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
         },
-        {media: {url: input.photoDataUri}},
-      ],
-      config: {
-        responseModalities: ['TEXT', 'IMAGE'],
-      },
-    });
+        body: JSON.stringify({ image: input.photoDataUri }),
+      });
 
-    if (!media?.url) {
-      throw new Error('No media was returned from the model.');
+      if (!response.ok) {
+        const errorBody = await response.text();
+        throw new Error(`Flask API request failed with status ${response.status}: ${errorBody}`);
+      }
+
+      const result = await response.json();
+      
+      if (!result.maskDataUri) {
+          throw new Error('Invalid response from Flask API: maskDataUri not found.');
+      }
+
+      return { maskDataUri: result.maskDataUri };
+
+    } catch (error) {
+      console.error("Error calling custom model API:", error);
+      throw new Error("Failed to get segmentation mask from custom model.");
     }
-
-    return {maskDataUri: media.url};
   }
 );
